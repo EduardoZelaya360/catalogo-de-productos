@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+oracledb
+python-dotenv
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]

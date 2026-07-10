@@ -1,0 +1,23 @@
+# Entorno virtual y librerías de Python
+.venv/
+venv/
+env/
+
+# Archivos de configuración con contraseñas reales
+.env
+
+# Archivos temporales que genera Python al correr
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Carpetas de configuración de editores (opcional)
+.vscode/
+.idea/
+
+# Evitar subir las fotos de prueba del catálogo a GitHub
+# (Mantiene la carpeta en tu computadora, pero no sube las imágenes)
+frontend/static/uploads/*
+!frontend/static/uploads/.gitkeep

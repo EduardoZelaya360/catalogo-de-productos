@@ -1,0 +1,13 @@
+# CREDENCIALES DE ORACLE (FREESQL)
+DB_USER=tu_usuario_freesql_aqui
+DB_PASSWORD=tu_contraseña_freesql_aqui
+DB_HOST=db.freesql.com
+DB_PORT=2484
+DB_SERVICE=tu_servicio_aqui
+
+# DATOS DE ACCESO PARA EL ADMINISTRADOR DEL CATÁLOGO
+ADMIN_USER=admin
+ADMIN_PASSWORD=cambiame_por_una_clave_segura
+
+# SEGURIDAD DEL BACKEND (Cualquier texto largo para encriptar los tokens JWT)
+SECRET_KEY=clave_secreta_para_las_sesiones_123
