@@ -1,6 +1,6 @@
 # Backend/database.py
 import os
-import oracledb  # <-- 1. ASEGÚRATE DE TENER ESTA IMPORTACIÓN AQUÍ ARRIBA
+import oracledb  
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from dotenv import load_dotenv
@@ -26,12 +26,15 @@ DATABASE_URL = f"oracle+oracledb://{DB_USER}:{DB_PASSWORD}@/?dsn={dsn_string}"
 
 # 4. Crear el motor configurando la seguridad para Windows dentro de connect_args
 engine = create_engine(
-    DATABASE_URL, 
+    DATABASE_URL,
     echo=True,
     connect_args={
-        "disable_oob": True,           # Evita el bloqueo de Windows de la red
-        "ssl_server_cert_dn": None     # Salta la verificación de certificado local
-    }
+        "disable_oob": True,
+        "ssl_server_cert_dn": None
+    },
+    implicit_returning=False,
+    pool_pre_ping=True,
+    pool_recycle=1800
 )
 
 # 5. Configurar la fábrica de sesiones para interactuar con las tablas
@@ -45,5 +48,8 @@ def get_db():
     db = SessionLocal()
     try:
         yield db
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()

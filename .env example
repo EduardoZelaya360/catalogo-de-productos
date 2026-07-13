@@ -7,7 +7,7 @@ DB_SERVICE=tu_servicio_aqui
 
 # DATOS DE ACCESO PARA EL ADMINISTRADOR DEL CATÁLOGO
 ADMIN_USER=admin
-ADMIN_PASSWORD=cambiame_por_una_clave_segura
+ADMIN_PASSWORD=admin123
 
 # SEGURIDAD DEL BACKEND (Cualquier texto largo para encriptar los tokens JWT)
 SECRET_KEY=clave_secreta_para_las_sesiones_123
