@@ -27,7 +27,7 @@ DATABASE_URL = f"oracle+oracledb://{DB_USER}:{DB_PASSWORD}@/?dsn={dsn_string}"
 # 4. Crear el motor configurando la seguridad para Windows dentro de connect_args
 engine = create_engine(
     DATABASE_URL,
-    echo=True,
+    echo=False,
     connect_args={
         "disable_oob": True,
         "ssl_server_cert_dn": None
